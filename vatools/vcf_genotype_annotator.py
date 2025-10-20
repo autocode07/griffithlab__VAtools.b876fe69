@@ -5,7 +5,6 @@ import csv
 from collections import OrderedDict
 
 def create_vcf_reader(args):
-    vcf_reader = vcfpy.Reader.from_path(args.input_vcf)
     if args.sample_name in vcf_reader.header.samples.names:
         if 'GT' in vcf_reader.header.format_ids():
             vcf_reader.close()
